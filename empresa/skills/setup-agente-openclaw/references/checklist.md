@@ -2,21 +2,21 @@
 
 ## Checklist rápido
 
-- Repo `{{EMPRESA_SLUG}}-second-brain` clonado no workspace
+- Repo `nexo-labs-second-brain` clonado no workspace
 - Arquivos canônicos em `agentes/<agente>/`
-- Symlinks do workspace apontando para `{{EMPRESA_SLUG}}-second-brain/agentes/<agente>/`
+- Symlinks do workspace apontando para `nexo-labs-second-brain/agentes/<agente>/`
 - `.env.example` criado
 - `.env` ignorado por `.gitignore`
 - `env.txt` removido
 - `sync-github.md` revisado
 - `git remote` sem token embutido na URL
 
-## Para o agente {{AGENTE_NOME}}
+## Para o agente Atlas
 
 Caminho canônico:
 
 ```bash
-/root/.openclaw/workspace/{{EMPRESA_SLUG}}-second-brain/agentes/{{AGENTE_SLUG}}/
+/root/.openclaw/workspace/nexo-labs-second-brain/agentes/atlas/
 ```
 
 Symlinks esperados no workspace:
@@ -32,4 +32,4 @@ USER.md
 memory/
 ```
 
-Todos apontando para `{{EMPRESA_SLUG}}-second-brain/agentes/{{AGENTE_SLUG}}/...`
+Todos apontando para `nexo-labs-second-brain/agentes/atlas/...`

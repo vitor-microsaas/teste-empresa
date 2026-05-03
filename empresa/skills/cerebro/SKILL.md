@@ -1,48 +1,48 @@
 ---
 name: cerebro
-description: Carrega em paralelo os CLAUDE.md dos cérebros presentes em `~/{{EMPRESA_SLUG}}/` (time, diretoria, pessoal — o que estiver lá). Use no INÍCIO de cada sessão aberta na pasta-mãe `~/{{EMPRESA_SLUG}}/`, porque Claude Code só auto-carrega o CLAUDE.md do cwd e pastas pai, não desce em subpastas.
+description: Carrega em paralelo os CLAUDE.md dos cérebros presentes em `~/nexo-labs/` (time, diretoria, pessoal — o que estiver lá). Use no INÍCIO de cada sessão aberta na pasta-mãe `~/nexo-labs/`, porque Claude Code só auto-carrega o CLAUDE.md do cwd e pastas pai, não desce em subpastas.
 ---
 
-# /cerebro — Carregar contexto dos cérebros em `~/{{EMPRESA_SLUG}}/`
+# /cerebro — Carregar contexto dos cérebros em `~/nexo-labs/`
 
-> **Limitação real do Claude Code** que a skill resolve: ele só lê automaticamente o `CLAUDE.md` do diretório atual e pastas pai. Quando a sessão abre em `~/{{EMPRESA_SLUG}}/` (pasta-mãe), os `CLAUDE.md` dos cérebros irmãos (subpastas) **não** são lidos. Esta skill corrige em 1 turno, N reads paralelos.
+> **Limitação real do Claude Code** que a skill resolve: ele só lê automaticamente o `CLAUDE.md` do diretório atual e pastas pai. Quando a sessão abre em `~/nexo-labs/` (pasta-mãe), os `CLAUDE.md` dos cérebros irmãos (subpastas) **não** são lidos. Esta skill corrige em 1 turno, N reads paralelos.
 
 ## Quem precisa
 
-**Todo mundo** que opera em `~/{{EMPRESA_SLUG}}/`:
-- **Membros do time** — têm só `{{EMPRESA_SLUG}}-second-brain/` na pasta-mãe. Se abrirem o Claude em `~/{{EMPRESA_SLUG}}/` (em vez de direto dentro do repo), `/cerebro` carrega o CLAUDE.md do time.
+**Todo mundo** que opera em `~/nexo-labs/`:
+- **Membros do time** — têm só `nexo-labs-second-brain/` na pasta-mãe. Se abrirem o Claude em `~/nexo-labs/` (em vez de direto dentro do repo), `/cerebro` carrega o CLAUDE.md do time.
 - **Sócios-diretores** — têm 3 cérebros irmãos (time, diretoria, pessoal). `/cerebro` carrega os 3 em paralelo.
 
-Por isso a skill vive no cérebro do time (`{{EMPRESA_SLUG}}-second-brain/empresa/skills/cerebro/`) — é universal, todo mundo clona o repo do time. O `setup-workstation` cria um symlink de `~/{{EMPRESA_SLUG}}/.claude/skills/cerebro/` → esta skill, pra ela virar slash command `/cerebro` no Claude Code.
+Por isso a skill vive no cérebro do time (`nexo-labs-second-brain/empresa/skills/cerebro/`) — é universal, todo mundo clona o repo do time. O `setup-workstation` cria um symlink de `~/nexo-labs/.claude/skills/cerebro/` → esta skill, pra ela virar slash command `/cerebro` no Claude Code.
 
 ## O que faz
 
-1. Detecta pastas filhas de `~/{{EMPRESA_SLUG}}/` que sejam repos git com `CLAUDE.md` na raiz:
+1. Detecta pastas filhas de `~/nexo-labs/` que sejam repos git com `CLAUDE.md` na raiz:
    ```bash
-   for d in "$HOME/{{EMPRESA_SLUG}}/"*/; do
+   for d in "$HOME/nexo-labs/"*/; do
      [ -f "$d/CLAUDE.md" ] && [ -d "$d/.git" ] && echo "$d"
    done
    ```
 2. Lê o `CLAUDE.md` de cada um **em paralelo** (1 turno, N tool calls `Read` simultâneos).
 3. Confirma em **1 linha curta** quais carregaram:
 
-   > N cérebros carregados: {{AGENTE_PESSOAL_NOME}} (pessoal), {{AGENTE_TIME_NOME}} (time), {{AGENTE_DIRETORIA_NOME}} (diretoria).
+   > N cérebros carregados: {{AGENTE_PESSOAL_NOME}} (pessoal), Constelação (time), Oráculo Diretoria (diretoria).
 
    Exemplo pra membro de time com 1 só:
 
-   > 1 cérebro carregado: {{AGENTE_TIME_NOME}} (time).
+   > 1 cérebro carregado: Constelação (time).
 
    Se algum falhou:
 
-   > 2/3 cérebros carregados: {{AGENTE_TIME_NOME}} ✓, {{AGENTE_PESSOAL_NOME}} ✓, diretoria ✗ (acesso negado).
+   > 2/3 cérebros carregados: Constelação ✓, {{AGENTE_PESSOAL_NOME}} ✓, diretoria ✗ (acesso negado).
 
 ## Quando rodar
 
-- **Primeiro turno** de toda sessão aberta em `~/{{EMPRESA_SLUG}}/` (pasta-mãe)
+- **Primeiro turno** de toda sessão aberta em `~/nexo-labs/` (pasta-mãe)
 - **Depois de `/clear`** ou compactação — o contexto foi descartado, precisa recarregar
 - Quando alguém pergunta algo que pode envolver outro cérebro e você não tem certeza do conteúdo atual dele
 
-Se a sessão foi aberta **direto dentro de um cérebro específico** (ex: `cd ~/{{EMPRESA_SLUG}}/empresa && claude`), o Claude Code já auto-carrega o `CLAUDE.md` daquele repo — nesse caso `/cerebro` é opcional (só útil se quiser puxar também os irmãos).
+Se a sessão foi aberta **direto dentro de um cérebro específico** (ex: `cd ~/nexo-labs/empresa && claude`), o Claude Code já auto-carrega o `CLAUDE.md` daquele repo — nesse caso `/cerebro` é opcional (só útil se quiser puxar também os irmãos).
 
 ## O que NÃO faz
 
@@ -53,18 +53,18 @@ Se a sessão foi aberta **direto dentro de um cérebro específico** (ex: `cd ~/
 
 ## Paths esperados
 
-Default: `$HOME/{{EMPRESA_SLUG}}/{nome-do-cerebro}/CLAUDE.md`
+Default: `$HOME/nexo-labs/{nome-do-cerebro}/CLAUDE.md`
 
 Cérebros esperados:
-- `$HOME/{{EMPRESA_SLUG}}/empresa/CLAUDE.md` — time (agente: {{AGENTE_TIME_NOME}})
-- `$HOME/{{EMPRESA_SLUG}}/diretoria/CLAUDE.md` — diretoria (agente: {{AGENTE_DIRETORIA_NOME}})
-- `$HOME/{{EMPRESA_SLUG}}/pessoal/CLAUDE.md` — pessoal de cada diretor
+- `$HOME/nexo-labs/empresa/CLAUDE.md` — time (agente: Constelação)
+- `$HOME/nexo-labs/diretoria/CLAUDE.md` — diretoria (agente: Oráculo Diretoria)
+- `$HOME/nexo-labs/pessoal/CLAUDE.md` — pessoal de cada diretor
 
 ## Relação com outras skills
 
 | Skill | Quando roda | Papel |
 |-------|-------------|-------|
-| `setup-workstation` | **1x por máquina** | Monta `~/{{EMPRESA_SLUG}}/` + symlinks das slash commands |
+| `setup-workstation` | **1x por máquina** | Monta `~/nexo-labs/` + symlinks das slash commands |
 | `/cerebro` | **Início de toda sessão** | Carrega `CLAUDE.md` dos cérebros |
 | `/sync-pessoal` | Fim de sessão / checkpoint (só diretor) | Flush buffer → cérebro pessoal. Triggers LN: "salva", "guarda" |
 | `/sync-empresa` | Quando quer publicar pra empresa (todos) | Diretor: pessoal → empresa. Funcionário: inbox local → staging |

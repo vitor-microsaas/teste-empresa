@@ -4,7 +4,7 @@
 
 ## Quem é "visitante"
 
-Membros do time, agentes pessoais de diretores, e o Claude Code/Cowork em sessão de humano. Todo mundo que **não** é o agente gestor (`{{AGENTE_NOME}}`) deste cérebro.
+Membros do time, agentes pessoais de diretores, e o Claude Code/Cowork em sessão de humano. Todo mundo que **não** é o agente gestor (`Atlas`) deste cérebro.
 
 Visitante captura **sempre** em `inbox/{seu-slug}/` — nunca direto em `empresa/`, `areas/`, ou `agentes/`.
 
@@ -14,20 +14,20 @@ Skill única que cobre 2 modos detectados automaticamente:
 
 | Modo | Quando | O que faz |
 |---|---|---|
-| **DIRETOR** (cross-brain) | `~/{{EMPRESA_SLUG}}/pessoal/` existe | Lê commits novos do cérebro pessoal → quiz → copia pra `inbox/{slug}/` deste empresa em staging |
-| **FUNCIONÁRIO** (local) | Só `~/{{EMPRESA_SLUG}}/empresa/` existe | Lê `inbox/{slug}/` local não-commitado → quiz → commita em staging |
+| **DIRETOR** (cross-brain) | `~/nexo-labs/pessoal/` existe | Lê commits novos do cérebro pessoal → quiz → copia pra `inbox/{slug}/` deste empresa em staging |
+| **FUNCIONÁRIO** (local) | Só `~/nexo-labs/empresa/` existe | Lê `inbox/{slug}/` local não-commitado → quiz → commita em staging |
 
 **Sempre manual e item-a-item.** Default: não distribuir.
 
 ### Modo DIRETOR
 
-Diretor trabalha no cérebro pessoal (`~/{{EMPRESA_SLUG}}/pessoal/`) durante o dia, salva via `/sync-pessoal` (skill que vive no template pessoal). No fim do expediente, roda `/sync-empresa` pra empurrar o que tem escopo-empresa pra inbox da empresa em staging.
+Diretor trabalha no cérebro pessoal (`~/nexo-labs/pessoal/`) durante o dia, salva via `/sync-pessoal` (skill que vive no template pessoal). No fim do expediente, roda `/sync-empresa` pra empurrar o que tem escopo-empresa pra inbox da empresa em staging.
 
 ### Modo FUNCIONÁRIO
 
 Funcionário trabalha direto no cérebro empresa, criando capturas em `inbox/{slug}/` local. No fim do expediente, roda `/sync-empresa` pra revisar item-a-item e commitar em staging. Sem cérebro pessoal separado.
 
-A consolidação noturna do `{{AGENTE_NOME}}` processa a partir do `staging`.
+A consolidação noturna do `Atlas` processa a partir do `staging`.
 
 ## Anti-padrão — push direto
 
@@ -53,7 +53,7 @@ Use `/sync-empresa`. Sempre.
 ## Skills relacionadas
 
 - [`empresa/skills/sync-empresa/SKILL.md`](../skills/sync-empresa/SKILL.md) — empacota e empurra (substitui `/save` + `/team-sync` antigos)
-- [`empresa/skills/consolidar-estacoes/SKILL.md`](../skills/consolidar-estacoes/SKILL.md) — rotina noturna do `{{AGENTE_NOME}}`
+- [`empresa/skills/consolidar-estacoes/SKILL.md`](../skills/consolidar-estacoes/SKILL.md) — rotina noturna do `Atlas`
 - [`empresa/skills/setup-estacao-pessoal/SKILL.md`](../skills/setup-estacao-pessoal/SKILL.md) — cria sua `inbox/{slug}/`
 - `/sync-pessoal` (vive em `template-second-brain-pessoal`) — flush local no cérebro pessoal
 - `/sync-diretoria` (vive em `template-second-brain-diretoria`) — material sensível → diretoria

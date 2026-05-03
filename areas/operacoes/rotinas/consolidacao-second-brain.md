@@ -3,14 +3,14 @@ nome: consolidacao-second-brain
 schedule: "0 5 * * *"
 timezone: UTC
 schedule_legivel: "Diária 02:00 BRT / 05:00 UTC"
-agente: {{AGENTE_SLUG}}
+agente: atlas
 skill: empresa/skills/consolidar-estacoes/SKILL.md
 canal_notificacao: telegram
 ---
 
-# Rotina — Consolidação noturna do {{EMPRESA}} Second Brain
+# Rotina — Consolidação noturna do Nexo Labs Second Brain
 
-> Consolidação das estações pessoais (`inbox/*/`) e da memória operacional do {{AGENTE_NOME}} em canônico.
+> Consolidação das estações pessoais (`inbox/*/`) e da memória operacional do Atlas em canônico.
 
 ## Fonte única de verdade
 
@@ -22,7 +22,7 @@ Qualquer atualização de comportamento (o que promove, como classifica, quando 
 
 ## Agente executor
 
-**{{AGENTE_NOME}}** — agente do time.
+**Atlas** — agente do time.
 
 ## Frequência
 
@@ -46,7 +46,7 @@ Diária, **02:00 BRT** (`0 5 * * *` em UTC).
 
 | Tipo | Destino |
 |------|---------|
-| Lição operacional / técnica | `areas/{area}/contexto/licoes.md` (canônico) ou `agentes/{{AGENTE_SLUG}}/memory/` (rascunho local do agente) |
+| Lição operacional / técnica | `areas/{area}/contexto/licoes.md` (canônico) ou `agentes/atlas/memory/` (rascunho local do agente) |
 | Pendência operacional | `areas/{area}/contexto/pendencias.md` |
 | Projeto operacional | `areas/{area}/contexto/projetos.md` |
 | Métrica operacional (ROAS, CTR) | `areas/marketing/contexto/` ou área específica |
@@ -57,7 +57,7 @@ Diária, **02:00 BRT** (`0 5 * * *` em UTC).
 
 **Sensível (diretoria — NÃO vai aqui):**
 
-Se a captura dispara a regra dos 3 gatilhos (dinheiro com nome próprio, pessoa específica, peso contratual/jurídico), o {{AGENTE_NOME}} **não escreve aqui**. Sinaliza ao humano que deve ir pro `{{EMPRESA_SLUG}}-second-brain-diretoria` ({{AGENTE_DIRETORIA_NOME}}).
+Se a captura dispara a regra dos 3 gatilhos (dinheiro com nome próprio, pessoa específica, peso contratual/jurídico), o Atlas **não escreve aqui**. Sinaliza ao humano que deve ir pro `nexo-labs-second-brain-diretoria` (Oráculo Diretoria).
 
 Exemplos que **saem** deste repo:
 - Decisão estratégica de sócio → governança (diretoria)

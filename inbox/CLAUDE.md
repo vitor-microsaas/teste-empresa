@@ -17,10 +17,10 @@
 
 Visitante (humano + Claude em sessão) usa **uma skill** que cobre 2 modos:
 
-- **Modo diretor:** `/sync-empresa` lê commits novos do `~/{{EMPRESA_SLUG}}/pessoal/` (cérebro pessoal) e empurra pra inbox deste empresa via quiz item-a-item.
+- **Modo diretor:** `/sync-empresa` lê commits novos do `~/nexo-labs/pessoal/` (cérebro pessoal) e empurra pra inbox deste empresa via quiz item-a-item.
 - **Modo funcionário:** `/sync-empresa` lê capturas locais em `inbox/{seu-slug}/` (criadas durante a sessão) e commita em staging via quiz item-a-item.
 
-A skill detecta o modo automaticamente pela presença de `~/{{EMPRESA_SLUG}}/pessoal/`.
+A skill detecta o modo automaticamente pela presença de `~/nexo-labs/pessoal/`.
 
 Detalhe completo + razões em [`empresa/contexto/FLUXO-CAPTURA.md`](../empresa/contexto/FLUXO-CAPTURA.md).
 

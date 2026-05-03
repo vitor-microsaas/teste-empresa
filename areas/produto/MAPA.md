@@ -20,7 +20,7 @@ produto/
 ## Responsáveis
 
 - **Lead da área:** {{LEAD_PRODUTO}}
-- **Agente executor:** {{AGENTE_NOME}}
+- **Agente executor:** Atlas
 
 ## Escopo
 
@@ -28,4 +28,3 @@ produto/
 
 ---
 
-*Template: substitua `{{...}}` pelos dados da sua empresa. Adicione sub-áreas em `sub-areas/` se necessário.*

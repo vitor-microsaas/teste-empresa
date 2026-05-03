@@ -1,4 +1,4 @@
-# HEARTBEAT — {{AGENTE_NOME}}
+# HEARTBEAT — Atlas
 
 ## Rotinas ativas
 
@@ -9,7 +9,7 @@
 ## Como agendar (Claude Code Scheduled Task ou cron do VPS)
 
 - **Schedule:** `0 5 * * *` (02:00 BRT = 05:00 UTC — ajuste pro seu timezone)
-- **Prompt:** `"Rodar skill consolidar-estacoes no repo {{EMPRESA_SLUG}}-second-brain"`
+- **Prompt:** `"Rodar skill consolidar-estacoes no repo nexo-labs-second-brain"`
 
 Detalhes do setup em `empresa/skills/setup-agente-openclaw/SKILL.md` (subida do agente em VPS).
 
@@ -40,4 +40,3 @@ Detalhes do setup em `empresa/skills/setup-agente-openclaw/SKILL.md` (subida do 
 
 ---
 
-*Template: ajuste timezone e prompts conforme sua empresa.*

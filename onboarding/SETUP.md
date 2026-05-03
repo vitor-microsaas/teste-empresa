@@ -54,7 +54,7 @@ Tempo estimado: **~1h** pra fluxo solo. Convidar o time leva ~1 semana extra.
 1. Acesse `github.com/pixel-educacao/template-second-brain-empresa`.
 2. Clique em **"Use this template" → "Create a new repository"**.
 3. Owner: **sua Organização** (não conta pessoal — este cérebro é coletivo).
-4. Nome sugerido: `{{EMPRESA_SLUG}}-second-brain` (ex: `acme-second-brain`).
+4. Nome sugerido: `nexo-labs-second-brain` (ex: `acme-second-brain`).
 5. Visibilidade: **Private**.
 
 Esse é o ponto "drag-and-drop" — 1 clique no GitHub e seu repo nasce.
@@ -62,15 +62,15 @@ Esse é o ponto "drag-and-drop" — 1 clique no GitHub e seu repo nasce.
 ## Fase 2 — Clonar local
 
 ```bash
-mkdir -p ~/{{EMPRESA_SLUG}}
-cd ~/{{EMPRESA_SLUG}}
-git clone git@github.com:{{SUA_ORG}}/{{EMPRESA_SLUG}}-second-brain.git empresa
+mkdir -p ~/nexo-labs
+cd ~/nexo-labs
+git clone git@github.com:{{SUA_ORG}}/nexo-labs-second-brain.git empresa
 cd empresa
 git checkout -b staging
 git push -u origin staging
 ```
 
-Convenção: clones ficam em `~/{{EMPRESA_SLUG}}/{tipo}/` (decisão Cayo, review 23/04). Clone deste repo vai pra `~/{{EMPRESA_SLUG}}/empresa/`.
+Convenção: clones ficam em `~/nexo-labs/{tipo}/` (decisão Cayo, review 23/04). Clone deste repo vai pra `~/nexo-labs/empresa/`.
 
 `staging` é a branch padrão de trabalho. `main` só muda pela consolidação noturna.
 
@@ -79,7 +79,7 @@ Convenção: clones ficam em `~/{{EMPRESA_SLUG}}/{tipo}/` (decisão Cayo, review
 Esta é a **primeira** skill. Tutorial + configurador em um.
 
 **Persona 1 e 3 (Claude Code):**
-> No Claude Code aberto em `~/{{EMPRESA_SLUG}}/empresa/`:
+> No Claude Code aberto em `~/nexo-labs/empresa/`:
 >
 > "Rode a skill inicializar-cerebro"
 
@@ -95,7 +95,7 @@ Esta é a **primeira** skill. Tutorial + configurador em um.
 > ```
 
 O que ela faz (qualquer persona):
-1. Substitui placeholders em ~35 arquivos (`{{EMPRESA}}` → nome real, etc.)
+1. Substitui placeholders em ~35 arquivos (`Nexo Labs` → nome real, etc.)
 2. Renomeia `agentes/geral-empresa/` → `agentes/{slug-do-seu-agente}/`
 3. Remove blocos `<!-- template-only-* -->` (instruções meta-template)
 4. Cria `.cerebro-inicializado` (trava reexecução)
@@ -113,14 +113,14 @@ No Claude Code:
 
 O que ela faz:
 1. Detecta seu papel (membro do time / sócio-diretor)
-2. Garante layout `~/{{EMPRESA_SLUG}}/{empresa,diretoria,pessoal}/` lado a lado (clona o que faltar, com sua confirmação)
-3. Cria `~/{{EMPRESA_SLUG}}/.claude/skills/` com symlinks pras skills:
+2. Garante layout `~/nexo-labs/{empresa,diretoria,pessoal}/` lado a lado (clona o que faltar, com sua confirmação)
+3. Cria `~/nexo-labs/.claude/skills/` com symlinks pras skills:
    - **Time:** `/cerebro`, `/sync-empresa`
    - **Diretor:** + `/sync-pessoal` (alias `/save`) + `/sync-diretoria` + skills extras do pessoal
 4. Invoca `setup-estacao-pessoal` neste repo (cria sua `inbox/{seu-slug}/`)
 5. Confirma resultado e instrui a reiniciar o Claude Code
 
-Após reiniciar, abra a sessão na **pasta-mãe** `~/{{EMPRESA_SLUG}}/` e rode `/cerebro` no primeiro turno — carrega CLAUDE.md de todos os cérebros presentes.
+Após reiniciar, abra a sessão na **pasta-mãe** `~/nexo-labs/` e rode `/cerebro` no primeiro turno — carrega CLAUDE.md de todos os cérebros presentes.
 
 ## Fase 5 — Configurar o agente em VPS (Persona 2 e 3)
 
@@ -133,7 +133,7 @@ Após reiniciar, abra a sessão na **pasta-mãe** `~/{{EMPRESA_SLUG}}/` e rode `
 No VPS:
 
 ```bash
-cd ~/openclaw/workspace/{{EMPRESA_SLUG}}-second-brain  # ou path do seu OpenClaw
+cd ~/openclaw/workspace/nexo-labs-second-brain  # ou path do seu OpenClaw
 bash empresa/skills/setup-agente-openclaw/scripts/setup_agent.sh
 ```
 
@@ -155,7 +155,7 @@ No Claude Code (Persona 1, 3) ou via DM ao agente OpenClaw (Persona 2, 3):
 > "Rode /sync-empresa"
 
 A skill detecta seu modo automaticamente:
-- **Diretor com cérebro pessoal** → modo cross-brain (lê commits novos do `~/{{EMPRESA_SLUG}}/pessoal/` e copia pra `inbox/{seu-slug}/` daqui)
+- **Diretor com cérebro pessoal** → modo cross-brain (lê commits novos do `~/nexo-labs/pessoal/` e copia pra `inbox/{seu-slug}/` daqui)
 - **Funcionário (sem pessoal)** → modo local (lê `inbox/{seu-slug}/` não-commitado e commita em staging)
 
 Quiz item-a-item:
@@ -174,9 +174,9 @@ A consolidação roda 02:00 BRT todo dia. Configuração depende da persona:
 ### Persona 1 (só Claude Code) — Scheduled Task
 
 No Claude Code, crie uma Scheduled Task:
-- **Nome:** `consolidacao-{{EMPRESA_SLUG}}`
+- **Nome:** `consolidacao-nexo-labs`
 - **Schedule:** `0 5 * * *` (02:00 BRT = 05:00 UTC)
-- **Prompt:** `"Rodar skill consolidar-estacoes no repo ~/{{EMPRESA_SLUG}}/empresa"`
+- **Prompt:** `"Rodar skill consolidar-estacoes no repo ~/nexo-labs/empresa"`
 
 ### Persona 2 e 3 (com OpenClaw) — scheduler nativo
 
@@ -250,10 +250,10 @@ Ver [`../empresa/contexto/ARQUITETURA.md`](../empresa/contexto/ARQUITETURA.md).
 Cérebro é **um repo único** — não duplica. Como funciona:
 
 ```
-GitHub: pixel-org/{{EMPRESA_SLUG}}-second-brain (origem)
+GitHub: pixel-org/nexo-labs-second-brain (origem)
        ↓                                        ↓
 Laptop (Claude Code)              VPS (OpenClaw)
-~/{{EMPRESA_SLUG}}/empresa/       ~/openclaw/workspace/{{EMPRESA_SLUG}}-second-brain/
+~/nexo-labs/empresa/       ~/openclaw/workspace/nexo-labs-second-brain/
 ```
 
 - **Claude Code** edita em staging, push.

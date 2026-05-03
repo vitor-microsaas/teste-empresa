@@ -73,7 +73,7 @@ Se o tema toca 2+ áreas **continuamente** e cada uma tem trabalho substancial s
 ### Métrica financeira (NÃO é cross-área operacional)
 
 - **Triggers** a regra dos 3 gatilhos.
-- **Vai pro repo da diretoria** (`{{EMPRESA_SLUG}}-second-brain-diretoria`).
+- **Vai pro repo da diretoria** (`nexo-labs-second-brain-diretoria`).
 - Não é "cross-área" no sentido deste doc — é mudança de cérebro.
 
 ## Skills relacionadas

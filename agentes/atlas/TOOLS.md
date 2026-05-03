@@ -1,4 +1,4 @@
-# TOOLS — {{AGENTE_NOME}}
+# TOOLS — Atlas
 
 ## Nativo do Claude Code
 
@@ -33,4 +33,3 @@
 
 ---
 
-*Template: adicione aqui MCPs específicos que sua empresa configurou.*

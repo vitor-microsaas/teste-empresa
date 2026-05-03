@@ -3,18 +3,18 @@ nome: sync-github
 schedule: "0 0 * * *"
 timezone: UTC
 schedule_legivel: "Diária 21:00 BRT / 00:00 UTC"
-agente: {{AGENTE_SLUG}}
+agente: atlas
 skill: null
 branch_alvo: staging
 ---
 
-# Rotina — Sync para GitHub ({{AGENTE_NOME}} → staging)
+# Rotina — Sync para GitHub (Atlas → staging)
 
-> Sincroniza configuração e memória operacional local do {{AGENTE_NOME}} pro repositório, na branch `staging`. Esta rotina é **mecânica pura** (rsync + git) — não invoca skill nem LLM. O agente executa diretamente os passos descritos aqui.
+> Sincroniza configuração e memória operacional local do Atlas pro repositório, na branch `staging`. Esta rotina é **mecânica pura** (rsync + git) — não invoca skill nem LLM. O agente executa diretamente os passos descritos aqui.
 
 ## Agente executor
 
-**{{AGENTE_NOME}}** — rodando no VPS dedicado (`/root/.openclaw/workspace/`).
+**Atlas** — rodando no VPS dedicado (`/root/.openclaw/workspace/`).
 
 ## Frequência
 
@@ -28,7 +28,7 @@ branch_alvo: staging
 
 ## O que sincroniza
 
-Copia do workspace do {{AGENTE_NOME}} (`/root/.openclaw/workspace/`) pro repo local (`{{EMPRESA_SLUG}}-second-brain/agentes/{{AGENTE_SLUG}}/`):
+Copia do workspace do Atlas (`/root/.openclaw/workspace/`) pro repo local (`nexo-labs-second-brain/agentes/atlas/`):
 
 **Config do agente** (sempre):
 - `IDENTITY.md`, `SOUL.md`, `USER.md`, `AGENTS.md`, `TOOLS.md`, `HEARTBEAT.md`, `MEMORY.md`
@@ -38,7 +38,7 @@ Copia do workspace do {{AGENTE_NOME}} (`/root/.openclaw/workspace/`) pro repo lo
 
 ## O que **não** sincroniza (exclusões duras)
 
-A memória local do {{AGENTE_NOME}} só carrega notas diárias. Qualquer outro arquivo em `memory/` é ignorado pelo sync. Em particular, os seguintes **nunca** entram neste repo — ou são sensíveis (vivem no `{{EMPRESA_SLUG}}-second-brain-diretoria` operado pelo {{AGENTE_DIRETORIA_NOME}} em VPS separado), ou foram consolidados no canônico:
+A memória local do Atlas só carrega notas diárias. Qualquer outro arquivo em `memory/` é ignorado pelo sync. Em particular, os seguintes **nunca** entram neste repo — ou são sensíveis (vivem no `nexo-labs-second-brain-diretoria` operado pelo Oráculo Diretoria em VPS separado), ou foram consolidados no canônico:
 
 ```
 memory/people.md                   (sensível — diretoria)
@@ -56,9 +56,9 @@ memory/shortlinks.md               (obsoleto — vive na skill shortlink-opencla
 memory/.dreams/                    (runtime)
 ```
 
-Se o VPS do {{AGENTE_NOME}} ainda tem esses arquivos localmente (herança de antes da padronização da memória), eles:
-1. Precisam ser **removidos do workspace local do {{AGENTE_NOME}}** no VPS, ou
-2. Ser movidos pro VPS do {{AGENTE_DIRETORIA_NOME}}, que roda em ambiente isolado.
+Se o VPS do Atlas ainda tem esses arquivos localmente (herança de antes da padronização da memória), eles:
+1. Precisam ser **removidos do workspace local do Atlas** no VPS, ou
+2. Ser movidos pro VPS do Oráculo Diretoria, que roda em ambiente isolado.
 
 O comando de sync usa `rsync --exclude` pra garantir que não vazem pra este repo mesmo se ainda existirem no workspace.
 
@@ -66,15 +66,15 @@ O comando de sync usa `rsync --exclude` pra garantir que não vazem pra este rep
 
 ```bash
 cd /root/.openclaw/workspace
-test -d {{EMPRESA_SLUG}}-second-brain || git clone https://github.com/{{ORG}}/{{EMPRESA_SLUG}}-second-brain.git
+test -d nexo-labs-second-brain || git clone https://github.com/nexo-labs/nexo-labs-second-brain.git
 
-cd {{EMPRESA_SLUG}}-second-brain
+cd nexo-labs-second-brain
 git fetch origin
 git checkout staging
 git pull --rebase origin staging
 
 # sincronizar configs + memória filtrada
-mkdir -p agentes/{{AGENTE_SLUG}}
+mkdir -p agentes/atlas
 rsync -a --delete \
   --include='memory/' \
   --include='memory/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].md' \
@@ -88,20 +88,20 @@ rsync -a --delete \
   /root/.openclaw/workspace/HEARTBEAT.md \
   /root/.openclaw/workspace/MEMORY.md \
   /root/.openclaw/workspace/memory/ \
-  agentes/{{AGENTE_SLUG}}/
+  agentes/atlas/
 
-# commit apenas o que está em agentes/{{AGENTE_SLUG}}/
-git add agentes/{{AGENTE_SLUG}}/
-git diff --cached --quiet || git commit -m "sync: {{AGENTE_SLUG}} config+memory $(date +%Y-%m-%d)"
+# commit apenas o que está em agentes/atlas/
+git add agentes/atlas/
+git diff --cached --quiet || git commit -m "sync: atlas config+memory $(date +%Y-%m-%d)"
 git pull --rebase origin staging
 git push origin staging
 ```
 
-**Regra dura:** o comando **só adiciona `agentes/{{AGENTE_SLUG}}/`** — nunca `git add -A` ou `git add .`.
+**Regra dura:** o comando **só adiciona `agentes/atlas/`** — nunca `git add -A` ou `git add .`.
 
 ## Entrega
 
-- Commit em `staging` com mensagem `sync: {{AGENTE_SLUG}} config+memory YYYY-MM-DD`
+- Commit em `staging` com mensagem `sync: atlas config+memory YYYY-MM-DD`
 - Push pra `origin/staging`
 - Log do cron em `/var/log/openclaw/sync-github.log`
 
@@ -114,8 +114,8 @@ git push origin staging
 ## Quando rever esta rotina
 
 - Quando a lista de arquivos sensíveis (exclusões) mudar
-- Quando o VPS do {{AGENTE_NOME}} migrar de caminho
-- Quando o {{AGENTE_NOME}} for renomeado ou clonado pra outro perfil
+- Quando o VPS do Atlas migrar de caminho
+- Quando o Atlas for renomeado ou clonado pra outro perfil
 
 ---
 

@@ -17,7 +17,7 @@ Cria a estação pessoal de uma pessoa dentro do Pixel Second Brain. Gera a past
 
 Três situações:
 
-1. **Primeira vez no repositório (sem identidade local).** `~/.cowork/{{EMPRESA_SLUG}}-identity` não existe. Perguntar, criar, salvar, pushar.
+1. **Primeira vez no repositório (sem identidade local).** `~/.cowork/nexo-labs-identity` não existe. Perguntar, criar, salvar, pushar.
 2. **Identidade local existe mas pasta remota não.** Ex: pessoa clonou o repo numa máquina nova, ou a pasta foi removida por acidente. Modo "recuperar": recria `inbox/{slug}/` a partir de `_TEMPLATE/` usando a identidade já salva, sem perguntar de novo.
 3. **Adicionar nova pessoa ao time.** Rodar manualmente pra configurar a estação de um novo membro.
 
@@ -27,7 +27,7 @@ A "fonte de verdade" de que a pessoa já fez o setup é **a combinação** de do
 
 | Sinal | Onde mora | O que significa |
 |---|---|---|
-| `~/.cowork/{{EMPRESA_SLUG}}-identity` | Arquivo local na máquina do usuário, fora do repo | "Esta máquina já foi configurada — o slug é X" |
+| `~/.cowork/nexo-labs-identity` | Arquivo local na máquina do usuário, fora do repo | "Esta máquina já foi configurada — o slug é X" |
 | `inbox/{slug}/` | Pasta no repo, em `origin/staging` | "Esta pessoa tem estação no repo da Pixel" |
 
 Matriz de decisão:
@@ -67,7 +67,7 @@ Perguntar diretamente, em sequência. Os campos cobrem os 5 placeholders do `inb
    → vai pra `{email}`
 
 3. **Papel** (obrigatório):
-   > "Qual seu papel na {{EMPRESA}}? (ex: 'Performance Marketing', 'Atendimento Sênior', 'Engenheiro de Plataforma')"
+   > "Qual seu papel na Nexo Labs? (ex: 'Performance Marketing', 'Atendimento Sênior', 'Engenheiro de Plataforma')"
    → vai pra `{papel}`
 
 4. **Área primária** (inferida do papel, mas confirmar):
@@ -139,11 +139,11 @@ Note: `inbox/${NOME}/privado/` está no `.gitignore` da raiz, então não vai pr
 
 ### 8. Registrar identidade local
 
-Salvar em `~/.cowork/{{EMPRESA_SLUG}}-identity` (arquivo local, fora do repo) o slug da pessoa. Nas próximas sessões, o Claude lê esse arquivo e já sabe qual estação é a da pessoa, sem perguntar de novo.
+Salvar em `~/.cowork/nexo-labs-identity` (arquivo local, fora do repo) o slug da pessoa. Nas próximas sessões, o Claude lê esse arquivo e já sabe qual estação é a da pessoa, sem perguntar de novo.
 
 ```bash
 mkdir -p ~/.cowork
-echo "${NOME}" > ~/.cowork/{{EMPRESA_SLUG}}-identity
+echo "${NOME}" > ~/.cowork/nexo-labs-identity
 ```
 
 ### 9. Confirmação
@@ -153,7 +153,7 @@ Responder ao usuário com resumo curto:
 - Estação criada em `inbox/{nome}/`
 - Push feito em `staging`
 - Identidade salva localmente
-- "Tudo que você capturar nesta e nas próximas sessões vai pra sua estação (conteúdo `.{ext}` + sidecar `.meta.yaml` ao lado) e sobe pra staging em tempo real. O {{AGENTE_NOME}} consolida de madrugada."
+- "Tudo que você capturar nesta e nas próximas sessões vai pra sua estação (conteúdo `.{ext}` + sidecar `.meta.yaml` ao lado) e sobe pra staging em tempo real. O Atlas consolida de madrugada."
 
 ## Output esperado
 
@@ -162,11 +162,11 @@ Responder ao usuário com resumo curto:
 ✓ CLAUDE.md e README.md personalizados
 ✓ Branch staging sincronizada
 ✓ Primeiro commit enviado: "setup: estação pessoal de {{SEU_SLUG}}"
-✓ Identidade salva em ~/.cowork/{{EMPRESA_SLUG}}-identity
+✓ Identidade salva em ~/.cowork/nexo-labs-identity
 ```
 
 ## Notas
 
 - Slug da pessoa é case-sensitive no path mas sempre lowercase por convenção.
-- Se o usuário já tem slug configurado em `~/.cowork/{{EMPRESA_SLUG}}-identity` mas a pasta `inbox/{slug}/` não existe no repo, é possível que ele esteja trabalhando num clone novo — nesse caso, só fazer `git pull` resolve. Só rodar setup completo se realmente não existe a pasta nem no remoto.
+- Se o usuário já tem slug configurado em `~/.cowork/nexo-labs-identity` mas a pasta `inbox/{slug}/` não existe no repo, é possível que ele esteja trabalhando num clone novo — nesse caso, só fazer `git pull` resolve. Só rodar setup completo se realmente não existe a pasta nem no remoto.
 - Esta skill **não** é idempotente para a etapa de perguntas — se já existe estação, sair cedo em vez de sobrescrever identidade.

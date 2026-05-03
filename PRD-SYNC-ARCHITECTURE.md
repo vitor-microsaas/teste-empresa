@@ -362,7 +362,7 @@ Limitação real: Claude Code só auto-carrega CLAUDE.md do cwd e pais, não des
 
 **Item 9 — 2 wizards separados** ⚙
 
-Setup do agente OpenClaw é **infra-as-code** (rodar na VPS, instalar symlinks, `.env`, registrar rotinas no scheduler). Setup da workstation é **local dev experience** (organizar `~/{empresa}/`, criar `~/{{EMPRESA_SLUG}}/.claude/skills/`, validar Claude Code). Misturar gera wizard confuso (perguntar "qual seu provedor de VPS" pra alguém que só quer instalar a skill no laptop).
+Setup do agente OpenClaw é **infra-as-code** (rodar na VPS, instalar symlinks, `.env`, registrar rotinas no scheduler). Setup da workstation é **local dev experience** (organizar `~/{empresa}/`, criar `~/nexo-labs/.claude/skills/`, validar Claude Code). Misturar gera wizard confuso (perguntar "qual seu provedor de VPS" pra alguém que só quer instalar a skill no laptop).
 
 Adotar dos 2 wizards do PRD original:
 - Health check final visual (excelente UX)
@@ -371,11 +371,3 @@ Adotar dos 2 wizards do PRD original:
 ### Cleanups menores também aprovados (Cayo)
 
 A serem aplicados em commits separados pelo Vitor durante implementação:
-- Marcadores `<!-- template-only-start -->` em CLAUDE.md/IDENTITY.md pros templates (permite `inicializar-cerebro` remover trechos pós-clone)
-- Expansão do `inicializar-cerebro` com perguntas extras (`TIPO_EMPRESA`, `EMAIL_DIRETORIA`)
-- Cleanup de placeholders em `consolidar-estacoes` (trocar "Leo" hardcoded por `{{AGENTE_NOME}}`)
-- Estender enum `fonte` do sidecar com `team-sync-de-pessoal` e `team-sync-de-diretoria`
-
----
-
-*Adendo gerado a partir do feedback consolidado do Cayo (23/04/2026, 6 áudios + análise HTML). Itens originais 1-3 e 5 mantidos sem mudança. Próximos passos da Section 10 ainda válidos com ajustes apontados acima.*

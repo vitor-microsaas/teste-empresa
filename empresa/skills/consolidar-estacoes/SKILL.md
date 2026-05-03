@@ -5,7 +5,7 @@ description: >
   Lê tudo que foi capturado em inbox/{nome}/ ao longo do dia, promove para main
   o que está maduro, abre PR pro que precisa revisão humana, arquiva o processado
   e reseta staging. É a rotina de "sono" do Pixel Second Brain.
-  Quem executa: {{AGENTE_NOME}}. Quando: ~02:00 BRT todo dia.
+  Quem executa: Atlas. Quando: ~02:00 BRT todo dia.
   Palavras-chave: consolidação, consolidar, estações, inbox, rotina noturna, sono, PR.
 ---
 
@@ -17,7 +17,7 @@ Roda a rotina de consolidação noturna do Pixel Second Brain. É a contraparte 
 
 ## Quando usar
 
-- **Automático:** `heartbeat` do {{AGENTE_NOME}} dispara às ~02:00 BRT todos os dias.
+- **Automático:** `heartbeat` do Atlas dispara às ~02:00 BRT todos os dias.
 - **Manual:** quando precisar consolidar fora do ciclo (ex: antes de uma reunião importante de manhã).
 
 ## Ferramentas necessárias
@@ -30,20 +30,20 @@ Roda a rotina de consolidação noturna do Pixel Second Brain. É a contraparte 
 
 1. **Nunca resolver conflito sozinho.** Se `git merge staging → main` gerar conflito, parar a rotina, alertar o time (Telegram/grupo) e não mexer em nada.
 2. **Nunca perder captura.** Antes de qualquer remoção de arquivo em staging, o conteúdo já deve estar arquivado em `inbox/{nome}/_historico/{data}/` ou promovido pra canônico. Se houver dúvida, manter o arquivo onde está.
-3. **Staging reflete o dia inteiro do {{AGENTE_NOME}} — inclusive writes dele em canônico.** {{AGENTE_NOME}} é o agente deste cérebro e é o **único** que escreve direto em `areas/`, `empresa/`, `agentes/{{AGENTE_SLUG}}/` durante o dia (humanos e agentes pessoais só mexem em `inbox/`). A skill **não audita** autoria nem trata isso como violação. O merge final (step 7) leva tudo pra main.
+3. **Staging reflete o dia inteiro do Atlas — inclusive writes dele em canônico.** Atlas é o agente deste cérebro e é o **único** que escreve direto em `areas/`, `empresa/`, `agentes/atlas/` durante o dia (humanos e agentes pessoais só mexem em `inbox/`). A skill **não audita** autoria nem trata isso como violação. O merge final (step 7) leva tudo pra main.
 4. **Limite de auto-promoção.** Se um único arquivo tiver `>500 linhas`, ou se a rotina classificar `>20 arquivos como pronto-para-canonico` num só dia, pausa auto-promoção e abre tudo como PR. Volume anômalo = sinal de problema.
 
 ## Passo a passo
 
 ### 1. Preparação — commit do próprio trabalho PRIMEIRO
 
-{{AGENTE_NOME}} é o agente que **roda esta skill** e também é o **único** que escreve direto em canônico (`areas/`, `empresa/`, `agentes/{{AGENTE_SLUG}}/`) durante o dia. Como ele faz os dois papéis, o repo local dele tende a ter mudanças pendentes no working tree quando chega a hora da consolidação. **Essas mudanças são pré-condição da rotina, não ruído** — o próprio {{AGENTE_NOME}} precisa garantir que commitou e pushou o próprio trabalho antes de começar a classificar os inboxes dos visitantes. Humanos e agentes pessoais só mexem em `inbox/` (e já pushem via `/sync-empresa`), então canônico só aparece em staging se o {{AGENTE_NOME}} subir.
+Atlas é o agente que **roda esta skill** e também é o **único** que escreve direto em canônico (`areas/`, `empresa/`, `agentes/atlas/`) durante o dia. Como ele faz os dois papéis, o repo local dele tende a ter mudanças pendentes no working tree quando chega a hora da consolidação. **Essas mudanças são pré-condição da rotina, não ruído** — o próprio Atlas precisa garantir que commitou e pushou o próprio trabalho antes de começar a classificar os inboxes dos visitantes. Humanos e agentes pessoais só mexem em `inbox/` (e já pushem via `/sync-empresa`), então canônico só aparece em staging se o Atlas subir.
 
 ```bash
-cd /root/.openclaw/workspace/{{EMPRESA_SLUG}}-second-brain
+cd /root/.openclaw/workspace/nexo-labs-second-brain
 git fetch origin
 
-# 1.a. Sobe o trabalho local do {{AGENTE_NOME}} pro staging (writes canônicos do dia)
+# 1.a. Sobe o trabalho local do Atlas pro staging (writes canônicos do dia)
 git checkout staging
 git pull --rebase origin staging
 
@@ -52,7 +52,7 @@ git pull --rebase origin staging
 # em inbox/{slug}/) com autoria do gestor — destrói audit trail. Inbox de
 # visitantes é responsabilidade do /sync-empresa deles, não desta rotina.
 git add . ":!inbox/"
-git diff --cached --quiet || git commit -m "{{AGENTE_SLUG}}: writes canônicos do dia $(date -u +%Y-%m-%d)"
+git diff --cached --quiet || git commit -m "atlas: writes canônicos do dia $(date -u +%Y-%m-%d)"
 git push origin staging
 
 # 1.b. Atualiza main pra comparação no step 2
@@ -60,7 +60,7 @@ git checkout main
 git pull --rebase origin main
 ```
 
-**Não pular 1.a.** Se o working tree local tem mudanças e você só faz `git pull` sem commitar antes, a consolidação vai processar apenas as capturas dos visitantes — e o canônico do {{AGENTE_NOME}} do dia fica órfão no VPS, invisível pro resto.
+**Não pular 1.a.** Se o working tree local tem mudanças e você só faz `git pull` sem commitar antes, a consolidação vai processar apenas as capturas dos visitantes — e o canônico do Atlas do dia fica órfão no VPS, invisível pro resto.
 
 **⚠️ Nunca trocar `git add . ":!inbox/"` por `git add .`** — isso engole arquivos untracked de visitantes em `inbox/{slug}/` no commit do gestor, atribuindo autoria errada e poluindo `git log`/`git blame`. Untracked em inbox de visitantes deve ser commitado pelo próprio visitante via `/sync-empresa`. Esta skill **não suplementa** o fluxo de captura do visitante.
 
@@ -73,7 +73,7 @@ git diff --name-status main..staging
 Staging acumula 2 tipos de mudança durante o dia:
 
 - **`inbox/*/`** — capturas de visitantes (humanos, agentes pessoais de diretores). Vão pra classificação no step 3.
-- **Fora de `inbox/*/`** (`areas/`, `empresa/`, `agentes/{{AGENTE_SLUG}}/`, etc.) — writes canônicos diretos do {{AGENTE_NOME}} durante o dia (subidos no step 1.a). {{AGENTE_NOME}} é o único que mexe em canônico; a skill **não valida autoria nem bloqueia**. Esses writes fluem pra main naturalmente via merge no step 7.
+- **Fora de `inbox/*/`** (`areas/`, `empresa/`, `agentes/atlas/`, etc.) — writes canônicos diretos do Atlas durante o dia (subidos no step 1.a). Atlas é o único que mexe em canônico; a skill **não valida autoria nem bloqueia**. Esses writes fluem pra main naturalmente via merge no step 7.
 
 Esta skill **não** audita violação de regra (CLAUDE.md, pre-commit, revisão de PR são as camadas que fazem isso). Só processa inbox e fecha o ciclo.
 
@@ -103,7 +103,7 @@ c. Aplicar a matriz de classificação:
 | maturidade | tipo | ação |
 |---|---|---|
 | `pronto-para-canonico` | (qualquer) com `destino_sugerido` válido | **promover** para `destino_sugerido`, commit direto em main |
-| `pronto-para-canonico` | sem `destino_sugerido` | **PR de revisão** — {{AGENTE_NOME}} sugere destino com base em tags/relacionado |
+| `pronto-para-canonico` | sem `destino_sugerido` | **PR de revisão** — Atlas sugere destino com base em tags/relacionado |
 | `draft` | `proposta-canonica` | **PR direcionado** ao `destino_sugerido` pedindo merge no arquivo canônico |
 | `draft` | `nota` / `referencia` | manter em `inbox/{nome}/` — ainda verde |
 | `cru` | (qualquer) | manter; se já passou de 7 dias sem evoluir, arquivar em `_historico/` |
@@ -146,7 +146,7 @@ gh pr create \
   --base main \
   --title "Consolidação {data}: {titulo}" \
   --body "{corpo com: autor, arquivo-fonte em staging, destino sugerido, trecho relevante}" \
-  --reviewer {{FUNDADOR_1_SLUG}}
+  --reviewer rafael-nogueira
 ```
 
 ### 6. Arquivar processados
@@ -168,7 +168,7 @@ Arquivos classificados como `diario` são movidos pro histórico automaticamente
 ### 7. Merge staging → main (traz tudo do dia)
 
 A regra aqui inverteu: merge é **staging → main**, porque staging pode ter:
-- Writes canônicos do {{AGENTE_NOME}} do dia (fora de inbox)
+- Writes canônicos do Atlas do dia (fora de inbox)
 - Promoções recém-aplicadas em main pela skill (já estão em main)
 - Arquivamentos de inbox que a skill fez (em staging)
 
@@ -185,7 +185,7 @@ git pull --rebase origin main
 git add .
 git diff --cached --quiet || git commit -m "consolidacao {data}: promoções de estações para canônico"
 
-# 3. Traz os writes do {{AGENTE_NOME}} + arquivamentos de staging pra main via merge
+# 3. Traz os writes do Atlas + arquivamentos de staging pra main via merge
 git merge staging --no-ff -m "consolidacao {data}: merge de staging (writes do dia + arquivamentos)"
 git push origin main
 
@@ -195,7 +195,7 @@ git merge main --ff-only 2>/dev/null || git merge main --no-ff -m "consolidacao 
 git push origin staging
 ```
 
-Resultado: `staging` ≡ `main` exceto por inboxes que ficaram verdes (classificados como "manter" no step 3). Tudo que o {{AGENTE_NOME}} escreveu durante o dia tá em main.
+Resultado: `staging` ≡ `main` exceto por inboxes que ficaram verdes (classificados como "manter" no step 3). Tudo que o Atlas escreveu durante o dia tá em main.
 
 ### 8. Escrever o digest — "jornal da manhã"
 
@@ -235,7 +235,7 @@ Postar no canal do Telegram da Pixel um resumo curto:
 > • Jornal completo: empresa/consolidacao/{data}.md
 > • PRs esperando revisão: [lista]
 
-Se houve alerta (regra violada, conflito, volume anômalo), usar emoji 🚨 e alertar nominalmente o {{FUNDADOR_1}}.
+Se houve alerta (regra violada, conflito, volume anômalo), usar emoji 🚨 e alertar nominalmente o Rafael Nogueira.
 
 ## Output esperado
 
@@ -248,10 +248,10 @@ Se houve alerta (regra violada, conflito, volume anômalo), usar emoji 🚨 e al
 ## Notas
 
 - **Frequência:** 1x por dia às ~02:00 BRT. Nunca rodar mais de uma vez no mesmo dia (cria duplicata no histórico).
-- **Quem aprova PRs:** default é {{FUNDADOR_1}}. Pode expandir pra lista de reviewers quando o time crescer.
+- **Quem aprova PRs:** default é Rafael Nogueira. Pode expandir pra lista de reviewers quando o time crescer.
 - **Privacidade:** `inbox/{nome}/privado/` está no `.gitignore`, nunca aparece no staging, não é tocado por esta rotina.
 - **Edge case — conflito no merge main → staging:** parar, criar issue, alertar. Não tentar adivinhar.
 - **Edge case — mesmo tema capturado por 2+ pessoas:** detectar por overlap de tags/relacionado, destacar no digest como "atenção: duplicação detectada", abrir PR unificado quando possível.
 - **Edge case — sidecar sem arquivo-par:** captura foi deletada mas o sidecar ficou. Marcar pra limpeza no próximo ciclo (mover ambos pro histórico se idade > 1 dia).
 - **Edge case — arquivo sem sidecar (não-sistema):** não promover. Avisar no digest. Deixar no inbox até o autor criar o sidecar.
-- **Modelo de inferência:** Sonnet (não Opus, por custo — seguir `agentes/{{AGENTE_SLUG}}/AGENTS.md`, seção "Split de Modelos").
+- **Modelo de inferência:** Sonnet (não Opus, por custo — seguir `agentes/atlas/AGENTS.md`, seção "Split de Modelos").

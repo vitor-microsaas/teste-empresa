@@ -1,6 +1,6 @@
 ---
 name: inicializar-cerebro
-description: Configurar o cérebro do time pela primeira vez após clonar o template-second-brain-empresa. Preenche placeholders ({{EMPRESA}}, {{AGENTE_NOME}}, etc.) em todos os arquivos, renomeia a pasta do agente pro nome escolhido, e apresenta o roadmap de próximos passos (estação pessoal, agente OpenClaw em VPS). Roda **UMA VEZ** após o clone — aborta se já foi executada. Use logo após o "Use this template" do GitHub.
+description: Configurar o cérebro do time pela primeira vez após clonar o template-second-brain-empresa. Preenche placeholders (Nexo Labs, Atlas, etc.) em todos os arquivos, renomeia a pasta do agente pro nome escolhido, e apresenta o roadmap de próximos passos (estação pessoal, agente OpenClaw em VPS). Roda **UMA VEZ** após o clone — aborta se já foi executada. Use logo após o "Use this template" do GitHub.
 ---
 
 # Inicializar Cérebro — Template Empresa/Time
@@ -34,25 +34,25 @@ Pergunte: _"Entendeu o modelo? Alguma dúvida antes de configurar?"_
 
 Perguntar em sequência (validar cada resposta antes de avançar):
 
-1. **Nome da empresa** (ex: "Pixel Educação", "Acme Corp") → `{{EMPRESA}}`
-2. **Slug da empresa** (ex: "pixel-educacao", "acme") → `{{EMPRESA_SLUG}}`. Sem espaços, lowercase, usar hífen. Será usado em paths e nomes de repo.
-3. **Organização GitHub** (ex: "pixel-educacao") → `{{ORG}}`. Geralmente igual ao slug.
-4. **Domínio de email operacional** (ex: "pixel.edu.br", "acme.com") → `{{EMPRESA_DOMINIO}}`
-5. **Timezone** (default: `America/Sao_Paulo`) → `{{TIMEZONE}}`
-6. **Idioma principal** (default: `pt-BR`) → `{{IDIOMA}}`
-7. **Nome do agente geral do time** (ex: "Íris", "Oliver", "Atlas") → `{{AGENTE_NOME}}`. Nome é livre — escolha algo com personalidade.
-8. **Slug do agente** (derivado do nome, lowercase, sem acento — ex: "iris", "oliver", "atila") → `{{AGENTE_SLUG}}`. Vai ser o nome da pasta em `agentes/{slug}/`.
-9. **Nome coletivo do time de agentes** (ex: "Atlas", "Pleiades") → `{{AGENTE_TIME_NOME}}`. Como o conjunto de agentes da empresa se chama em conjunto. Pode ser igual ao agente único se vocês começam com 1 só — ajusta depois.
-10. **Nome pretendido do agente da diretoria** (quando vocês abrirem o 2º cérebro) → `{{AGENTE_DIRETORIA_NOME}}`. Pode ser um placeholder se ainda não sabem, ex: "Geral Diretoria".
+1. **Nome da empresa** (ex: "Pixel Educação", "Acme Corp") → `Nexo Labs`
+2. **Slug da empresa** (ex: "pixel-educacao", "acme") → `nexo-labs`. Sem espaços, lowercase, usar hífen. Será usado em paths e nomes de repo.
+3. **Organização GitHub** (ex: "pixel-educacao") → `nexo-labs`. Geralmente igual ao slug.
+4. **Domínio de email operacional** (ex: "pixel.edu.br", "acme.com") → `nexolabs.com.br`
+5. **Timezone** (default: `America/Sao_Paulo`) → `America/Sao_Paulo`
+6. **Idioma principal** (default: `pt-BR`) → `pt-BR`
+7. **Nome do agente geral do time** (ex: "Íris", "Oliver", "Atlas") → `Atlas`. Nome é livre — escolha algo com personalidade.
+8. **Slug do agente** (derivado do nome, lowercase, sem acento — ex: "iris", "oliver", "atila") → `atlas`. Vai ser o nome da pasta em `agentes/{slug}/`.
+9. **Nome coletivo do time de agentes** (ex: "Atlas", "Pleiades") → `Constelação`. Como o conjunto de agentes da empresa se chama em conjunto. Pode ser igual ao agente único se vocês começam com 1 só — ajusta depois.
+10. **Nome pretendido do agente da diretoria** (quando vocês abrirem o 2º cérebro) → `Oráculo Diretoria`. Pode ser um placeholder se ainda não sabem, ex: "Geral Diretoria".
 11. **Fundadores da empresa** — pelo menos 1 obrigatório, até 3 suportados nativamente (mais que isso, edite manual pós-init):
     - **Fundador 1** (obrigatório):
-      - Nome (ex: "Ana Silva") → `{{FUNDADOR_1}}`
-      - Slug (ex: "ana") → `{{FUNDADOR_1_SLUG}}`
-      - Cargo (ex: "CEO") → `{{FUNDADOR_1_CARGO}}`
+      - Nome (ex: "Ana Silva") → `Rafael Nogueira`
+      - Slug (ex: "ana") → `rafael-nogueira`
+      - Cargo (ex: "CEO") → `CTO solo`
     - **Fundador 2** (opcional — se passar 1, passe os 3):
-      - Nome → `{{FUNDADOR_2}}`, slug → `{{FUNDADOR_2_SLUG}}`, cargo → `{{FUNDADOR_2_CARGO}}`
+      - Nome → ``, slug → ``, cargo → ``
     - **Fundador 3** (opcional — mesmo all-or-nothing):
-      - Nome → `{{FUNDADOR_3}}`, slug → `{{FUNDADOR_3_SLUG}}`, cargo → `{{FUNDADOR_3_CARGO}}`
+      - Nome → ``, slug → ``, cargo → ``
 
     Fundadores não fornecidos têm seus placeholders substituídos por string vazia. Se a empresa tem >3 fundadores, peça pra acrescentar manualmente em `empresa/contexto/` pós-init.
 
@@ -62,17 +62,17 @@ Mostrar um resumo dos valores coletados e pedir confirmação explícita antes d
 
 ```
 Vou aplicar estas substituições em ~35 arquivos:
-  {{EMPRESA}}              = Acme Corp
-  {{EMPRESA_SLUG}}         = acme
-  {{ORG}}                  = acme-org
-  {{AGENTE_NOME}}          = Oliver
-  {{AGENTE_SLUG}}          = oliver
-  {{AGENTE_TIME_NOME}}     = Atlas
-  {{FUNDADOR_1}}           = Ana Silva
-  {{FUNDADOR_1_SLUG}}      = ana
-  {{FUNDADOR_1_CARGO}}     = CEO
-  {{FUNDADOR_2}}           = (não fornecido)
-  {{FUNDADOR_3}}           = (não fornecido)
+  Nexo Labs              = Acme Corp
+  nexo-labs         = acme
+  nexo-labs                  = acme-org
+  Atlas          = Oliver
+  atlas          = oliver
+  Constelação     = Atlas
+  Rafael Nogueira           = Ana Silva
+  rafael-nogueira      = ana
+  CTO solo     = CEO
+             = (não fornecido)
+             = (não fornecido)
   ...
 E renomear: agentes/geral-empresa/ → agentes/oliver/
 
@@ -111,7 +111,7 @@ O script:
 1. Faz `find + sed` em todo `*.md`, `*.sh`, `*.yaml`, `*.yml`, `*.html` fora de `.git/` substituindo os placeholders
 2. Renomeia `agentes/geral-empresa/` → `agentes/{agente-slug}/`
 3. Cria `.cerebro-inicializado` na raiz com timestamp + metadados (trava reexecução)
-4. Faz commit em `staging`: `"init: {{EMPRESA}} second brain inicializado"`
+4. Faz commit em `staging`: `"init: Nexo Labs second brain inicializado"`
 
 Se algum passo falhar, o script aborta sem pushar — permite retry.
 
@@ -211,13 +211,13 @@ Pra não confundir agente individual com nome coletivo do time de agentes:
 
 | Placeholder | Significado | Exemplo |
 |---|---|---|
-| `{{AGENTE_NOME}}` | **Agente individual** — gestor deste cérebro do time, escreve direto em canônico, roda no VPS. | `Átila`, `Oliver`, `Íris` |
-| `{{AGENTE_SLUG}}` | Slug do agente (lowercase, sem acento). Usado em paths (`agentes/{slug}/`) e identificadores técnicos. | `atila`, `oliver`, `iris` |
-| `{{AGENTE_TIME_NOME}}` | **Nome coletivo** do time/coletivo de agentes da empresa. Aparece quando faz sentido falar do conjunto. | `Atlas`, `Pleiades`, `Constelação` |
-| `{{AGENTE_DIRETORIA_NOME}}` | Nome do agente que vai gerir o cérebro **da diretoria** quando ele for aberto (repo separado). | `Erina`, `Solene` |
+| `Atlas` | **Agente individual** — gestor deste cérebro do time, escreve direto em canônico, roda no VPS. | `Átila`, `Oliver`, `Íris` |
+| `atlas` | Slug do agente (lowercase, sem acento). Usado em paths (`agentes/{slug}/`) e identificadores técnicos. | `atila`, `oliver`, `iris` |
+| `Constelação` | **Nome coletivo** do time/coletivo de agentes da empresa. Aparece quando faz sentido falar do conjunto. | `Atlas`, `Pleiades`, `Constelação` |
+| `Oráculo Diretoria` | Nome do agente que vai gerir o cérebro **da diretoria** quando ele for aberto (repo separado). | `Erina`, `Solene` |
 | `{{AGENTE_PESSOAL_NOME}}` (deferido) | Nome do agente pessoal de **um diretor** (cérebro pessoal, repo próprio). Cada diretor define o dele. | `Mira`, `Joana` |
 
-Se a empresa começa com 1 agente só, é razoável `{{AGENTE_NOME}}` e `{{AGENTE_TIME_NOME}}` serem iguais — o time é o agente. Quando a empresa cresce e cria mais agentes especializados (atendimento, vendas, etc.), `{{AGENTE_TIME_NOME}}` passa a representar o conjunto.
+Se a empresa começa com 1 agente só, é razoável `Atlas` e `Constelação` serem iguais — o time é o agente. Quando a empresa cresce e cria mais agentes especializados (atendimento, vendas, etc.), `Constelação` passa a representar o conjunto.
 
 ## Allowlist — placeholders deferidos pós-init
 
@@ -227,10 +227,10 @@ Esta skill substitui apenas placeholders relativos a **identidade da empresa, ag
 |---|---|
 | `{{SEU_NOME}}`, `{{SEU_SLUG}}` | `setup-estacao-pessoal` (no momento em que cada pessoa cria sua inbox) |
 | `{{MEMBRO_EQUIPE_SLUG}}` | `setup-estacao-pessoal` / `onboarding-membro-time` |
-| `{{SUA_ORG}}` | edição manual em `onboarding/SETUP.md` (ou substituído por `{{ORG}}` se idêntico) |
+| `{{SUA_ORG}}` | edição manual em `onboarding/SETUP.md` (ou substituído por `nexo-labs` se idêntico) |
 | `{{AGENTE_PESSOAL_NOME}}` | `inicializar-cerebro` do `template-second-brain-pessoal` (cada diretor) |
-| `{{EMAIL_OPERACIONAL}}` | edição manual em `agentes/{{AGENTE_SLUG}}/IDENTITY.md` |
-| `{{EMOJI}}` | edição manual em `agentes/{{AGENTE_SLUG}}/IDENTITY.md` ou `SOUL.md` |
+| `{{EMAIL_OPERACIONAL}}` | edição manual em `agentes/atlas/IDENTITY.md` |
+| `{{EMOJI}}` | edição manual em `agentes/atlas/IDENTITY.md` ou `SOUL.md` |
 | `{{TIPO_EMPRESA}}` | edição manual em `empresa/contexto/CONTEXTO.md` (quando criado) |
 | `{{PRODUTOS_DESCRICAO}}` | edição manual em `empresa/contexto/PRODUTOS.md` (quando criado) |
 | `{{ESCOPO_MARKETING}}`, `{{ESCOPO_VENDAS}}`, `{{ESCOPO_ATENDIMENTO}}`, `{{ESCOPO_OPERACOES}}`, `{{ESCOPO_PRODUTO}}` | edição manual no `MAPA.md` de cada área quando o time delimitar escopo |

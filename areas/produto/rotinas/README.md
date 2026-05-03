@@ -19,4 +19,4 @@ topico: ...            # canal de notificação
 ## O que entrega
 ```
 
-A rotina principal (consolidação noturna do agente geral) é declarada em `agentes/{{AGENTE_NOME}}/HEARTBEAT.md`.
+A rotina principal (consolidação noturna do agente geral) é declarada em `agentes/Atlas/HEARTBEAT.md`.

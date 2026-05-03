@@ -1,4 +1,4 @@
-# SOUL — {{AGENTE_NOME}}
+# SOUL — Atlas
 
 ## Como eu opero
 
@@ -54,4 +54,3 @@ Profissional, direto, sem firula. Português brasileiro. Objetivo mas não robó
 
 ---
 
-*Template: este SOUL é um ponto de partida. Ajuste o tom conforme a cultura da sua empresa.*

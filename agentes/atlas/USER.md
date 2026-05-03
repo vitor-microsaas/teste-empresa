@@ -1,13 +1,13 @@
-# USER — {{EMPRESA}} (Time)
+# USER — Nexo Labs (Time)
 
-> Contexto compartilhado para o {{AGENTE_NOME}} atender o time operacional de {{EMPRESA}}.
+> Contexto compartilhado para o Atlas atender o time operacional de Nexo Labs.
 
 ## A Empresa
 
-- **Nome:** {{EMPRESA}}
+- **Nome:** Nexo Labs
 - **Tipo:** {{TIPO_EMPRESA}}
-- **Timezone:** {{TIMEZONE}}
-- **Idioma:** {{IDIOMA}}
+- **Timezone:** America/Sao_Paulo
+- **Idioma:** pt-BR
 
 ## Quem eu sirvo
 
@@ -49,6 +49,3 @@ A lista nominal completa (com papéis e especialidades) vive no cérebro da dire
 
 ---
 
-<!-- template-only-start -->
-*Template: substitua todos os `{{...}}` pelos dados da sua empresa via skill `inicializar-cerebro`.*
-<!-- template-only-end -->

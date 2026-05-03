@@ -20,7 +20,7 @@ marketing/
 ## Responsáveis
 
 - **Lead da área:** {{LEAD_MARKETING}}
-- **Agente executor:** {{AGENTE_NOME}}
+- **Agente executor:** Atlas
 
 ## Escopo
 
@@ -28,4 +28,3 @@ marketing/
 
 ---
 
-*Template: substitua `{{...}}` pelos dados da sua empresa. Adicione sub-áreas em `sub-areas/` se necessário.*

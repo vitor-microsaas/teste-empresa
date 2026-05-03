@@ -12,7 +12,7 @@
 
 - Dado pessoal/sensível → `inbox/{nome}/privado/` (gitignored) ou cérebro da diretoria
 - Se surgir no meio de captura, o agente deve perguntar antes de commitar
-- Se pular o filtro e você perceber depois: apagar commit + `git push --force-with-lease` (com cuidado) + avisar {{FUNDADOR_1}}
+- Se pular o filtro e você perceber depois: apagar commit + `git push --force-with-lease` (com cuidado) + avisar Rafael Nogueira
 
 ## Convite de novos membros
 
@@ -22,7 +22,7 @@
 
 ## Vazamento suspeito
 
-- Reporte imediatamente a {{FUNDADOR_1}}
+- Reporte imediatamente a Rafael Nogueira
 - Não apague nada sem combinar (perde evidência)
 - Se é erro próprio, seja honesto: consertar é rápido; esconder cria dívida
 

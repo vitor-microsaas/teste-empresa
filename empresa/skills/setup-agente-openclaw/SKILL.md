@@ -1,13 +1,13 @@
 ---
 name: setup-agente-openclaw
-description: Configurar ou migrar o agente gestor do cérebro ({{AGENTE_NOME}}) em VPS/OpenClaw, com {{EMPRESA_SLUG}}-second-brain como fonte de verdade. Tem 2 modos — NOVO (OpenClaw do zero) e MERGE (workspace OpenClaw já existente, adapta preservando customizações). O agente descobre suas próprias rotinas lendo `areas/*/rotinas/*.md` e registra os crons nativos do OpenClaw — sem cron Linux, sem CLI externa.
+description: Configurar ou migrar o agente gestor do cérebro (Atlas) em VPS/OpenClaw, com nexo-labs-second-brain como fonte de verdade. Tem 2 modos — NOVO (OpenClaw do zero) e MERGE (workspace OpenClaw já existente, adapta preservando customizações). O agente descobre suas próprias rotinas lendo `areas/*/rotinas/*.md` e registra os crons nativos do OpenClaw — sem cron Linux, sem CLI externa.
 ---
 
 # Setup Agente OpenClaw
 
 ## Objetivo
 
-Padronizar a subida do **agente gestor deste cérebro** ({{AGENTE_NOME}}) em VPS/OpenClaw, com `{{EMPRESA_SLUG}}-second-brain` como fonte de verdade.
+Padronizar a subida do **agente gestor deste cérebro** (Atlas) em VPS/OpenClaw, com `nexo-labs-second-brain` como fonte de verdade.
 
 ## Arquitetura
 
@@ -55,13 +55,13 @@ Só depois do merge concluído é que seguem os passos 1-4 normais.
 
 ```bash
 cd /root/.openclaw/workspace
-test -d {{EMPRESA_SLUG}}-second-brain || git clone https://github.com/{{ORG}}/{{EMPRESA_SLUG}}-second-brain.git
-cd {{EMPRESA_SLUG}}-second-brain
+test -d nexo-labs-second-brain || git clone https://github.com/nexo-labs/nexo-labs-second-brain.git
+cd nexo-labs-second-brain
 git checkout staging
 git pull --rebase origin staging
 ```
 
-Garantir que os arquivos canônicos do agente vivem em `agentes/{{AGENTE_SLUG}}/`:
+Garantir que os arquivos canônicos do agente vivem em `agentes/atlas/`:
 
 - `AGENTS.md`
 - `HEARTBEAT.md`
@@ -77,20 +77,20 @@ Garantir que os arquivos canônicos do agente vivem em `agentes/{{AGENTE_SLUG}}/
 
 Criar no `/root/.openclaw/workspace/`:
 
-- `AGENTS.md -> {{EMPRESA_SLUG}}-second-brain/agentes/{{AGENTE_SLUG}}/AGENTS.md`
+- `AGENTS.md -> nexo-labs-second-brain/agentes/atlas/AGENTS.md`
 - `HEARTBEAT.md -> ...`
 - `IDENTITY.md -> ...`
 - `MEMORY.md -> ...`
 - `SOUL.md -> ...`
 - `TOOLS.md -> ...`
 - `USER.md -> ...`
-- `memory -> {{EMPRESA_SLUG}}-second-brain/agentes/{{AGENTE_SLUG}}/memory`
+- `memory -> nexo-labs-second-brain/agentes/atlas/memory`
 
 O script `scripts/setup_agent.sh` faz isso idempotente.
 
 ### Passo 3 — `.env` do agente
 
-- Copiar `agentes/{{AGENTE_SLUG}}/.env.example` → `.env` local (fora do git)
+- Copiar `agentes/atlas/.env.example` → `.env` local (fora do git)
 - Preencher: `GITHUB_TOKEN`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` e outros requeridos
 - `.env` nunca vai pro git (`.gitignore` já tem)
 - Nunca criar `env.txt` ou derivados com segredo em texto puro
@@ -110,13 +110,13 @@ O agente faz:
    schedule: "0 5 * * *"
    timezone: UTC
    schedule_legivel: "Diária 02:00 BRT / 05:00 UTC"
-   agente: {{AGENTE_SLUG}}
+   agente: atlas
    skill: empresa/skills/consolidar-estacoes/SKILL.md
    canal_notificacao: telegram
    ---
    ```
 
-3. **Filtrar** rotinas onde `agente == {{AGENTE_SLUG}}` (só as dele)
+3. **Filtrar** rotinas onde `agente == atlas` (só as dele)
 4. **Registrar cada uma no scheduler do OpenClaw** com:
    - Nome: o campo `nome`
    - Schedule: o campo `schedule` (cron expression)
@@ -165,7 +165,7 @@ Zero Linux cron. Zero bash runners. Zero CLI externa. Tudo nativo do OpenClaw.
 
 Depois do setup, conferir:
 
-1. `ls -l /root/.openclaw/workspace/` — symlinks apontando pros arquivos canônicos em `agentes/{{AGENTE_SLUG}}/`
+1. `ls -l /root/.openclaw/workspace/` — symlinks apontando pros arquivos canônicos em `agentes/atlas/`
 2. `.env` existe localmente com as chaves preenchidas
 3. `.env` **não está** no `git status` (confirma que `.gitignore` tá filtrando)
 4. O agente listou as rotinas registradas no scheduler do OpenClaw

@@ -20,7 +20,7 @@ atendimento/
 ## Responsáveis
 
 - **Lead da área:** {{LEAD_ATENDIMENTO}}
-- **Agente executor:** {{AGENTE_NOME}}
+- **Agente executor:** Atlas
 
 ## Escopo
 
@@ -28,4 +28,3 @@ atendimento/
 
 ---
 
-*Template: substitua `{{...}}` pelos dados da sua empresa. Adicione sub-áreas em `sub-areas/` se necessário.*

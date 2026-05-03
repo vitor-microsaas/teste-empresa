@@ -1,8 +1,5 @@
 # CLAUDE.md — Operação do Claude neste cérebro
 
-<!-- template-only-start -->
-> Instruções pro Claude Code / Cowork operar neste repositório (cópia do `template-second-brain-empresa`). Substitua os placeholders `{{...}}` pelos dados da sua empresa via skill `inicializar-cerebro`.
-<!-- template-only-end -->
 
 ## Papel do Claude
 
@@ -16,7 +13,7 @@ Ele pode:
 - sintetizar estudos
 - capturar tudo que surge na sessão
 
-A consolidação do que vira memória oficial é do agente `{{AGENTE_NOME}}` (geral do time), via skill `consolidar-estacoes`.
+A consolidação do que vira memória oficial é do agente `Atlas` (geral do time), via skill `consolidar-estacoes`.
 
 ## Fonte de verdade
 
@@ -41,7 +38,7 @@ Todo mundo trabalha em `staging`. `main` só é atualizada pela rotina noturna d
 
 ### Quem é gestor vs quem é visitante
 
-- **{{AGENTE_NOME}} (agente do time)** — gestor deste cérebro. Escreve **direto** em canônico (`empresa/`, `areas/`, `agentes/{{AGENTE_NOME}}/`) durante o dia. Não usa inbox próprio — a responsabilidade é dele.
+- **Atlas (agente do time)** — gestor deste cérebro. Escreve **direto** em canônico (`empresa/`, `areas/`, `agentes/Atlas/`) durante o dia. Não usa inbox próprio — a responsabilidade é dele.
 - **Humanos** (membros de time com acesso ao repo) — visitantes do canônico. Capturam **sempre** em `inbox/{seu-slug}/`, nunca direto em canônico.
 - **Cada diretor** da empresa distribui capturas do **cérebro pessoal** dele (workspace local do mini-curso) pra este repo via skill `/sync-empresa` — que joga em `inbox/{diretor-slug}/` em staging. Não há mais "canal diplomático" do agente da diretoria como entidade — cada diretor é o responsável pelo próprio fluxo cross-repo.
 - **Membros de time** **não** têm cérebro pessoal separado — operam este cérebro via Claude Code / Cowork on-demand com `/sync-empresa` (capturas dia-a-dia direto na estação) + linguagem natural pra o agente do time consolidar.
@@ -56,7 +53,7 @@ git commit -m "..."
 
 **Nunca** `git add .` ou `git add -A`. Fora de `inbox/{nome}/`, zero diffs no push.
 
-Esta regra **não se aplica ao {{AGENTE_NOME}}** rodando autonomamente no VPS dele — ele é gestor e tem autoridade plena sobre canônico.
+Esta regra **não se aplica ao Atlas** rodando autonomamente no VPS dele — ele é gestor e tem autoridade plena sobre canônico.
 
 ### Edição de canônico
 
@@ -64,7 +61,7 @@ Qualquer pedido de edição em `areas/**` ou `empresa/**` vira **proposta** em `
 
 ### Detecção de estação no início da sessão
 
-1. Ler `~/.cowork/{{EMPRESA_SLUG}}-identity` — se existe, usar o slug.
+1. Ler `~/.cowork/nexo-labs-identity` — se existe, usar o slug.
 2. Se não existe, disparar skill `setup-estacao-pessoal`.
 3. Verificar que `inbox/{slug}/` existe no remote.
 
@@ -142,6 +139,3 @@ Na dúvida entre canônico e `inbox/{nome}/`, sempre preferir `inbox/{nome}/`. A
 
 ---
 
-<!-- template-only-start -->
-*Gerado a partir do template-second-brain-empresa (Pixel AI Hub). Substitua os `{{...}}` pelos dados da sua empresa via skill `inicializar-cerebro`.*
-<!-- template-only-end -->

@@ -8,7 +8,7 @@ Tudo que {nome} capturar durante uma sessão de Claude Code / Cowork (brainstorm
 
 O conteúdo sobe em tempo real pra branch `staging`, então todo o time tem acesso ao que está sendo trabalhado durante o dia.
 
-De madrugada (~02h), o {{AGENTE_NOME}} roda a skill `consolidar-estacoes`:
+De madrugada (~02h), o Atlas roda a skill `consolidar-estacoes`:
 
 - promove pra `main` o que está maduro
 - abre PR pro que precisa revisão humana
@@ -25,6 +25,6 @@ De madrugada (~02h), o {{AGENTE_NOME}} roda a skill `consolidar-estacoes`:
 ## Subpastas que podem aparecer
 
 - `privado/` — gitignored, local-only
-- `_historico/YYYY-MM-DD/` — criada automaticamente pela consolidação do {{AGENTE_NOME}}
+- `_historico/YYYY-MM-DD/` — criada automaticamente pela consolidação do Atlas
 
 Fora isso, mantemos **flat**. A classificação sai no frontmatter do arquivo, não na pasta.

@@ -8,8 +8,8 @@ Stress test E2E identificou 8 bugs no `inicializar.sh` dos 3 templates. Corrigid
 
 - **Branch errada após init**: script comitava na branch upstream (`feat/rename-skills-sync-family`) em vez de `main`/`staging`. Fix: garantir branch correta com checkout/criação antes do trabalho.
 - **API de flags divergente entre templates**: pessoal aceitava `--fundador`, empresa `--fundador-1`, diretoria `--fundador`. Padronizado em `--fundador-1` nos 3.
-- **Echo final com placeholder literal** (`{{EMPRESA_SLUG}}`): script imprimia template não-substituído como instrução pro usuário. Fix: usar `$EMPRESA_SLUG` no `echo`.
-- **Auto-modificação do próprio script**: `replace_in_tree` usava `find -name '*.sh'` que incluía o próprio `inicializar.sh`. Sed substituía `{{EMPRESA}}` em strings deliberadas dele, poluindo com hardcode da empresa atual. Fix: excluir `empresa/skills/inicializar-cerebro/scripts/` do find (path-aware via `-not -path`).
+- **Echo final com placeholder literal** (`nexo-labs`): script imprimia template não-substituído como instrução pro usuário. Fix: usar `$EMPRESA_SLUG` no `echo`.
+- **Auto-modificação do próprio script**: `replace_in_tree` usava `find -name '*.sh'` que incluía o próprio `inicializar.sh`. Sed substituía `Nexo Labs` em strings deliberadas dele, poluindo com hardcode da empresa atual. Fix: excluir `empresa/skills/inicializar-cerebro/scripts/` do find (path-aware via `-not -path`).
 - **Detector de placeholders residuais não excluía scripts/**: `grep --exclude-dir=NAME` matcha por nome, não por path. Fix: filtrar via pipe `| grep -v 'empresa/skills/inicializar-cerebro/scripts/'`.
 - **Empresa abortava silenciosamente em residual fora da allowlist** (só avisava). Fix: alinhar com diretoria — `exit 2` com mensagem explicativa de causas comuns.
 - **Backup tag persistia após sucesso**: tag `pre-inicializacao-*` ficava permanente. Fix: `git tag -d` em sucesso (preservada só em falha pra rollback).

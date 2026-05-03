@@ -17,8 +17,8 @@ description: >
 
 | Modo | Quando | O que faz |
 |---|---|---|
-| **DIRETOR** (cross-brain) | `~/{{EMPRESA_SLUG}}/pessoal/` existe | Lê commits novos do pessoal → quiz → copia pra `inbox/{slug}/` deste empresa em staging |
-| **FUNCIONÁRIO** (local) | Só `~/{{EMPRESA_SLUG}}/empresa/` existe | Lê `inbox/{slug}/` local não-commitado → quiz → commita em staging |
+| **DIRETOR** (cross-brain) | `~/nexo-labs/pessoal/` existe | Lê commits novos do pessoal → quiz → copia pra `inbox/{slug}/` deste empresa em staging |
+| **FUNCIONÁRIO** (local) | Só `~/nexo-labs/empresa/` existe | Lê `inbox/{slug}/` local não-commitado → quiz → commita em staging |
 
 **Sempre manual e item-a-item.** Default: não distribuir.
 
@@ -32,7 +32,7 @@ description: >
 
 ## Quando NÃO usar
 
-Se você é **{{AGENTE_NOME}}** (gestor deste cérebro), **não use `/sync-empresa`**. Você commita direto em `staging` (writes canônicos do dia) e a rotina `consolidar-estacoes` cuida do merge pra `main`. `/sync-empresa` é fluxo de visitante (humanos do time + diretores cross-brain).
+Se você é **Atlas** (gestor deste cérebro), **não use `/sync-empresa`**. Você commita direto em `staging` (writes canônicos do dia) e a rotina `consolidar-estacoes` cuida do merge pra `main`. `/sync-empresa` é fluxo de visitante (humanos do time + diretores cross-brain).
 
 ## Princípios
 
@@ -47,10 +47,10 @@ Se você é **{{AGENTE_NOME}}** (gestor deste cérebro), **não use `/sync-empre
 
 | Invariante | Como verificar | Se falhar |
 |---|---|---|
-| `~/.cowork/{{EMPRESA_SLUG}}-identity` existe com seu slug | `cat ~/.cowork/{{EMPRESA_SLUG}}-identity` | Rodar `setup-estacao-pessoal` antes |
+| `~/.cowork/nexo-labs-identity` existe com seu slug | `cat ~/.cowork/nexo-labs-identity` | Rodar `setup-estacao-pessoal` antes |
 | `inbox/{slug}/` existe em `origin/staging` | `git ls-tree origin/staging:inbox/$SLUG` | Rodar `setup-estacao-pessoal` antes |
 | Branch ativa é `staging` | `git branch --show-current` = `staging` | `git checkout staging` (ou criar com `-b` se não existir) |
-| **Modo diretor:** `~/{{EMPRESA_SLUG}}/pessoal/` é repo git válido | `test -d $PESSOAL/.git` | Tratar como modo funcionário (sem cross-brain) |
+| **Modo diretor:** `~/nexo-labs/pessoal/` é repo git válido | `test -d $PESSOAL/.git` | Tratar como modo funcionário (sem cross-brain) |
 | Sidecar `.meta.yaml` segue schema | Validar 7 campos esperados | Skill gera sidecar default se ausente, mas pergunta se os campos críticos foram inferidos |
 | Repo configurado como remote `origin` | `git remote -v` retorna `origin` | Orientar criar; não tenta push até resolver |
 | Hook `.githooks/pre-commit` (se existir) aceita `PIXEL_BRAIN_COMMIT_OK=1` | Rodar tentativa | Aborta com mensagem; orientar configurar a env var |
@@ -64,9 +64,9 @@ Se você é **{{AGENTE_NOME}}** (gestor deste cérebro), **não use `/sync-empre
 ## Detecção de modo (passo 0)
 
 ```bash
-SLUG=$(cat ~/.cowork/{{EMPRESA_SLUG}}-identity)
+SLUG=$(cat ~/.cowork/nexo-labs-identity)
 PIXEL="${PIXEL:-$(git rev-parse --show-toplevel)}"
-PESSOAL="${PESSOAL:-$HOME/{{EMPRESA_SLUG}}/pessoal}"
+PESSOAL="${PESSOAL:-$HOME/nexo-labs/pessoal}"
 
 test -d "$PIXEL/inbox/$SLUG" || { echo "inbox/$SLUG não existe — rode setup-estacao-pessoal"; exit 1; }
 
@@ -286,7 +286,7 @@ Commit vai em staging. A consolidação noturna decide o destino final (promover
   → {M} capturas mantidas só pessoal/local (não distribuídas)
   → {K} capturas bloqueadas por gatilho (use /sync-diretoria)
 
-  Próxima consolidação: ~02:00 BRT pelo {{AGENTE_NOME}}.
+  Próxima consolidação: ~02:00 BRT pelo Atlas.
 ```
 
 ## Regras duras

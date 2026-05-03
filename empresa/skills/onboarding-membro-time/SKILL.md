@@ -27,14 +27,14 @@ Pergunte quem está operando agora (nome + papel). Salve pra usar nos próximos 
 
 Diga:
 
-> _"Bem-vindo ao cérebro do time da {{EMPRESA}}. Antes de configurar sua estação, vou explicar o modelo em ~5 min — porque entender o fluxo é mais importante do que rodar o comando. Depois disso, você captura uma ideia de exemplo pra praticar, e saí operando."_
+> _"Bem-vindo ao cérebro do time da Nexo Labs. Antes de configurar sua estação, vou explicar o modelo em ~5 min — porque entender o fluxo é mais importante do que rodar o comando. Depois disso, você captura uma ideia de exemplo pra praticar, e saí operando."_
 
 ### Passo 2 — O que é um "cérebro" aqui
 
 Explique:
 
 - **Cérebro** = este repositório Git. É a fonte canônica de verdade da empresa. Substitui Notion/Wiki/Docs pra conhecimento operacional durável.
-- Humanos **e** agentes de IA (como {{AGENTE_NOME}}) operam no mesmo espaço.
+- Humanos **e** agentes de IA (como Atlas) operam no mesmo espaço.
 - **Dois cérebros** existem: este (time, operacional) e outro (diretoria, sensível). Você tem acesso só a este se for membro de time. Se for diretor, tem acesso aos dois — nesse caso pare aqui e rode `onboarding-diretor` no repo da diretoria.
 
 ### Passo 3 — Seu papel: visitante
@@ -43,14 +43,14 @@ Explique:
 
 - Você é **visitante** do canônico. Nunca edita direto `empresa/`, `areas/`, `agentes/`.
 - Você captura em **`inbox/{seu-slug}/`** — sua estação pessoal, só sua.
-- O agente {{AGENTE_NOME}} é o **gestor** — ele consolida todas as estações à noite e decide o que virou canônico.
+- O agente Atlas é o **gestor** — ele consolida todas as estações à noite e decide o que virou canônico.
 - Branch de trabalho = **`staging`**. `main` só muda pela consolidação noturna.
 
 **Importante (mudança de 2026-05):** capturas **não vão em tempo real** pro inbox. Você usa **uma skill** que cobre tudo:
 
 - **`/sync-empresa`** — empacota e empurra capturas pra `inbox/{seu-slug}/` em staging via quiz item-a-item. Detecta seu modo automaticamente:
   - **Funcionário** (você): lê `inbox/{seu-slug}/` local não-commitado e commita em staging
-  - **Diretor** (cross-brain): lê commits novos do `~/{{EMPRESA_SLUG}}/pessoal/` e copia pra empresa
+  - **Diretor** (cross-brain): lê commits novos do `~/nexo-labs/pessoal/` e copia pra empresa
 
 Sempre manual. Default: não distribuir (você confirma item-a-item). Substitui `/save` + `/team-sync` antigos.
 
@@ -113,7 +113,7 @@ Pergunte: _"Entendeu os níveis de maturidade?"_
 
 Agora a parte operacional. Diga:
 
-> _"Vou rodar a skill `setup-workstation` pra montar sua máquina local: layout `~/{{EMPRESA_SLUG}}/`, slash commands (`/cerebro`, `/sync-empresa`) e sua `inbox/{slug}/` no repo. Ela vai te perguntar alguns dados rápidos."_
+> _"Vou rodar a skill `setup-workstation` pra montar sua máquina local: layout `~/nexo-labs/`, slash commands (`/cerebro`, `/sync-empresa`) e sua `inbox/{slug}/` no repo. Ela vai te perguntar alguns dados rápidos."_
 
 Invoque `setup-workstation` e deixe ela conduzir. `setup-workstation` é a orquestradora — ela mesma chama `setup-estacao-pessoal` internamente no Passo 6 dela, então você **não precisa** invocar `setup-estacao-pessoal` direto aqui.
 
@@ -121,7 +121,7 @@ Ao fim, volte:
 
 > _"Pronto — sua estação existe e suas slash commands estão prontas. Agora vamos praticar com uma captura de exemplo."_
 
-> ⚠️ **Não chamar `setup-estacao-pessoal` direto.** Pular `setup-workstation` deixa o membro sem layout `~/{{EMPRESA_SLUG}}/` e sem slash commands (`/cerebro`, `/sync-empresa`) — UX quebrada.
+> ⚠️ **Não chamar `setup-estacao-pessoal` direto.** Pular `setup-workstation` deixa o membro sem layout `~/nexo-labs/` e sem slash commands (`/cerebro`, `/sync-empresa`) — UX quebrada.
 
 ### Passo 7 — Captura de prática
 
@@ -151,7 +151,7 @@ Se errar: volte pro passo relevante e re-explique. Se acertar todas: _"Você tá
 
 Final:
 
-> _"A partir de agora, sua sessão com o Claude/Cowork captura direto em `inbox/{seu-slug}/` — é só pedir: 'captura essa ideia'. O agente {{AGENTE_NOME}} processa tudo à noite."_
+> _"A partir de agora, sua sessão com o Claude/Cowork captura direto em `inbox/{seu-slug}/` — é só pedir: 'captura essa ideia'. O agente Atlas processa tudo à noite."_
 
 ## Links úteis pra deixar com o humano
 

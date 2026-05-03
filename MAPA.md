@@ -1,4 +1,4 @@
-# MAPA — {{EMPRESA}} Second Brain (Empresa/Time)
+# MAPA — Nexo Labs Second Brain (Empresa/Time)
 
 ## Função
 
