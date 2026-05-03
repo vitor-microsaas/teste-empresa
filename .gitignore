@@ -1,0 +1,27 @@
+# memória runtime dos agentes
+agentes/*/memory/.dreams/
+
+# privado de cada estação
+inbox/*/privado/
+
+# histórico de capturas arquivadas
+inbox/*/_historico/
+
+# credenciais — nunca commitar
+agentes/*/google_*.json
+*.key
+*.pem
+.env
+.env.local
+
+# SO / editor
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# node / python
+node_modules/
+__pycache__/
+*.pyc
+.venv/
